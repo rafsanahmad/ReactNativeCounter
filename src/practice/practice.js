@@ -1,5 +1,5 @@
 //import React, {createContext, useState} from "react";
-import React, { createContext, useReducer } from 'react';
+import React, { createContext, useEffect, useReducer } from 'react';
 
 //Create context
 export const ThemeContext = createContext();
@@ -28,6 +28,10 @@ function themeReducer(state, action) {
 
 export const ThemeProvider = ({ children }) => {
     const [state, dispatch] = useReducer(themeReducer, initialState);
+
+    useEffect(() => {
+        console.log('Theme changed:', state.isDark ? 'dark' : 'light');
+    }, [state.isDark]);
 
     const actions = {
         toggle: () => dispatch({ type: 'TOGGLE_THEME' }),
